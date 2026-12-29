@@ -146,7 +146,7 @@ def parts(labels, code, base):
     if 0x5220 <= code <= 0x523F:  # MO: "hold Symbols"
         return [lines[-1], "hold", corner]
     if (
-        len(lines) == 2 and code <= 0xFF
+        len(lines) == 2 and len(lines[0]) == 1 and code <= 0xFF
     ):  # Vial's shifted-over-plain label, e.g. "!" over "1"
         return [lines[1], "\u21e7 " + lines[0], corner]
     return [lines[0], " ".join(lines[1:]), corner]
@@ -159,7 +159,8 @@ def tap_usage(code):
     return code if code <= 0xA4 else 0  # above: media and mouse keys, not keyboard keys
 
 
-def page(keyboard, labels):
+def keymap(keyboard, labels):
+    """Key positions, and per layer each key's texts and colour: what the page and the Omarchy plugin draw."""
     from keycodes.keycodes import Keycode
 
     keys = [
@@ -186,17 +187,18 @@ def page(keyboard, labels):
                 "legend": [[PALETTE[c], text] for c, text in LEGEND.get(n, [])],
             }
         )
-    data = json.dumps(
-        {
-            "keys": keys,
-            "layers": layers,
-            "pink": PALETTE["pink"],
-            "usage": [tap_usage(b) for b in bases],
-            "ramp": HEAT_RAMP,
-            "min_typed": MIN_TYPED,
-        },
-        ensure_ascii=False,
-    )
+    return {
+        "keys": keys,
+        "layers": layers,
+        "pink": PALETTE["pink"],
+        "usage": [tap_usage(b) for b in bases],
+        "ramp": HEAT_RAMP,
+        "min_typed": MIN_TYPED,
+    }
+
+
+def page(keyboard, labels):
+    data = json.dumps(keymap(keyboard, labels), ensure_ascii=False)
     return HTML.replace("/*DATA*/", data)
 
 

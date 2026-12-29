@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "jonaprieto.nuphy",
+  "name": "NuPhy Air96",
+  "version": "0.1.0",
+  "author": "jonaprieto",
+  "description": "Keymap, math symbols, live layer and typing metrics for a NuPhy Air96 V2",
+  "kinds": ["service", "bar-widget"],
+  "keepLoaded": true,
+  "entryPoints": {"service": "Service.qml", "barWidget": "BarWidget.qml"},
+  "barWidget": {"displayName": "NuPhy Air96", "description": "Keyboard battery, layer and keymap", "category": "Tools", "allowMultiple": false, "defaultSection": "right"}
+}

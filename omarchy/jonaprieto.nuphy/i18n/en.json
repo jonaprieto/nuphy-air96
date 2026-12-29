@@ -1,0 +1,20 @@
+{
+  "disconnected": "Not connected",
+  "bluetooth": "Bluetooth, %1",
+  "percent": "%1%",
+  "ms": "%1 ms",
+  "on": "On",
+  "off": "Off",
+  "setting.term": "Tapping term",
+  "setting.flow": "Flow Tap",
+  "setting.permissive": "Permissive Hold",
+  "setting.chordal": "Chordal Hold",
+  "cable": "Plug in the USB cable to follow the active layer and change tap-hold settings.",
+  "typing.none": "Nothing typed yet",
+  "typing.now": "Typing now: %1 WPM",
+  "typing.today": "Today: %1 WPM, %2 corrected",
+  "typing.week": "Last 7 days: %1 WPM, %2 corrected",
+  "typing.worst": "Most corrected: %1",
+  "denied": "Live layer and typing metrics need a device rule.",
+  "copy": "Copy setup command"
+}

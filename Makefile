@@ -2,7 +2,7 @@ KM  := jonaprieto
 BIN := nuphy_air96_v2_ansi_$(KM).bin
 PY  := .venv/bin/python
 
-.PHONY: build flash gui save watch
+.PHONY: build flash gui save watch plugin
 
 # Same image and steps as CI (qmk/.github qmk_userspace_build.yml).
 # -c: clean build, so objects stamped by the Docker VM clock never go stale.
@@ -45,3 +45,9 @@ watch: $(PY)
 	sed 's|REPO|$(CURDIR)|g' tools/nuphy-watch.plist > "$(AGENT)"
 	launchctl bootout gui/$$(id -u)/$(WATCH) 2>/dev/null || true
 	launchctl bootstrap gui/$$(id -u) "$(AGENT)"
+
+# Omarchy plugin: keymap.json from the saved layout, linked into the shell. Run it again after `make save`.
+plugin:
+	git submodule update --init vial-gui
+	uv run -q --no-project -p 3.12 --with simpleeval==1.0.8 python tools/omarchy_keymap.py
+	ln -sfn "$(CURDIR)/omarchy/jonaprieto.nuphy" "$(HOME)/.config/omarchy/plugins/jonaprieto.nuphy"
