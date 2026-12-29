@@ -3,9 +3,17 @@ local plugin = os.getenv("HOME") .. "/.config/omarchy/plugins/jonaprieto.nuphy/"
 local function own_keymap(name)
   hl.device({ name = name, kb_file = plugin .. "nuphy.xkb" })
 end
-own_keymap("nuphy-air96-v2")
-for slot = 1, 3 do
-  own_keymap("nuphy-air96-v2-" .. slot .. "-keyboard")
+for _, name in ipairs({ "nuphy-air96-v2", "nuphy-nuphy-air96-v2" }) do
+  own_keymap(name)
+  own_keymap(name .. "-keyboard")
+  for slot = 1, 3 do
+    own_keymap(name .. "-" .. slot .. "-keyboard")
+  end
+end
+
+o.bind("XF86DoNotDisturb", "Toggle silencing notifications", { ipc = "notifications.toggleDnd" })
+if o.dictation_installed() then
+  o.bind("XF86VoiceCommand", "Toggle dictation", "omarchy-dictation toggle")
 end
 
 local first_code = 191

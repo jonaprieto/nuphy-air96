@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "jonaprieto.nuphy",
   "name": "NuPhy Air96",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "jonaprieto",
   "description": "Keymap, math symbols, live layer and typing metrics for a NuPhy Air96 V2",
   "kinds": ["service", "bar-widget"],
