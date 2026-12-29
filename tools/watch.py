@@ -37,6 +37,8 @@ COMMANDS = queue.Queue()
 
 
 def mods_text(mods):
+    if mods & 0x0F == 0x0F:
+        return "Hyper"
     return "+".join(name for bit, name in MODS if mods & bit)
 
 

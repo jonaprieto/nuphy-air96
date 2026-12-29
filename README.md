@@ -96,6 +96,39 @@ was in, and flashes keys on the base layer. The active layer, combos, held
 modifiers, tap-hold settings and saving the layout need the USB cable: Bluetooth
 carries no raw HID.
 
+## Omarchy plugin
+
+On Omarchy the menu bar app's job is done by a shell plugin in `omarchy/jonaprieto.nuphy`.
+
+```sh
+make plugin
+omarchy plugin enable jonaprieto.nuphy
+```
+
+Then add these lines at the end of `~/.config/hypr/hyprland.lua`, after MacMode if you use it:
+
+```lua
+local nuphy = loadfile(os.getenv("HOME") .. "/.config/omarchy/plugins/jonaprieto.nuphy/hypr.lua")
+if nuphy then nuphy() end
+```
+
+They type the math symbols, and give the Air96 its own keymap so that MacMode's
+Alt/Super swap does not reach it: in the Mac position the board already sends Cmd
+next to Space.
+
+The card shows the connection, the battery and every layer of `jonaprieto.vil`.
+Run `make plugin` and `omarchy restart shell` after changing the layout. The
+active layer and the tap-hold settings need the USB cable; they and the typing
+metrics also need a device rule:
+
+```sh
+sudo install -m644 omarchy/jonaprieto.nuphy/70-nuphy-air96.rules /etc/udev/rules.d/
+sudo udevadm control --reload && sudo udevadm trigger
+```
+
+The rule lets every program you run read what you type on the Air96. Leave it out
+to use only the keymap and the math symbols.
+
 ## Upgrading the firmware base
 
 Rebase the fork's `nuphy-air96-v2` branch on `vial-kb/vial-qmk` `vial`, push it,

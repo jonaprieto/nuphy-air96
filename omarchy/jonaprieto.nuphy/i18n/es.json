@@ -1,0 +1,20 @@
+{
+  "disconnected": "Sin conexión",
+  "bluetooth": "Bluetooth, %1",
+  "percent": "%1 %",
+  "ms": "%1 ms",
+  "on": "Sí",
+  "off": "No",
+  "setting.term": "Tiempo de pulsación",
+  "setting.flow": "Flow Tap",
+  "setting.permissive": "Permissive Hold",
+  "setting.chordal": "Chordal Hold",
+  "cable": "Conecta el cable USB para seguir la capa activa y cambiar los ajustes de pulsación.",
+  "typing.none": "Aún no has escrito nada",
+  "typing.now": "Escribiendo ahora: %1 PPM",
+  "typing.today": "Hoy: %1 PPM, %2 corregido",
+  "typing.week": "Últimos 7 días: %1 PPM, %2 corregido",
+  "typing.worst": "Más corregidas: %1",
+  "denied": "La capa activa y las métricas necesitan una regla de dispositivo.",
+  "copy": "Copiar comando de instalación"
+}

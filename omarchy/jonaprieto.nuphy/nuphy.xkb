@@ -1,0 +1,10 @@
+xkb_keymap {
+  xkb_keycodes { include "evdev+aliases(qwerty)" };
+  xkb_types { include "complete" };
+  xkb_compat { include "complete" };
+  xkb_symbols {
+    include "pc+us+latam:2+inet(evdev)+omarchy(shift_caps_compose)"
+    key <AB08> { symbols[Group2]=[ comma, semicolon, less, less ] };
+    key <AB09> { symbols[Group2]=[ period, colon, greater, greater ] };
+  };
+};
